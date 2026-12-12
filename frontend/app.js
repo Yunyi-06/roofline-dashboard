@@ -47,9 +47,11 @@ function linearTicks(min, max, count = 6) {
 }
 
 function mountApp(devices) {
-  let data = devices[0].report;
-  let precision = reportPrecisions(data)[0];
-  let measurement = "main";
+  const query = new URLSearchParams(location.search);
+  const initial = devices.find(device => device.id === query.get("device")) ?? devices[0];
+  let data = initial.report;
+  let precision = query.get("precision") ?? reportPrecisions(data)[0];
+  let measurement = "comparison";
   let selectedId = null;
   let zoom = null;
   let drag = null;
@@ -71,34 +73,39 @@ function mountApp(devices) {
     hint: document.querySelector("#reading-hint"),
     detail: document.querySelector("#reading-detail"),
     measured: document.querySelector("#reading-measured"),
-    sustained: document.querySelector("#measured-reference"),
     theoretical: document.querySelector("#theoretical-reference"),
     axis: document.querySelector("#reading-axis"),
     coordinate: document.querySelector("#reading-coordinate"),
     metadata: document.querySelector("#reading-metadata")
   };
 
-  function measuredCeiling() {
-    return data.ceilings.measured;
-  }
-
   function officialCeiling() {
     return data.ceilings.official;
   }
 
   function units() {
-    const roof = measuredCeiling().precisions[precision];
+    const roof = precisionRoof(officialCeiling(), precision) ?? data.ceilings.measured.precisions[precision];
     return {throughput: roof.throughput_unit || "TFLOP/s", intensity: roof.intensity_unit || "FLOP/Byte"};
   }
 
   function selectedPoints() {
     const points = data.operators[precision] || [];
+    if (data.additional_operators?.[precision]) {
+      if (measurement === "comparison") return points;
+      const all = [...points, ...data.additional_operators[precision]];
+      if (measurement === "scalar") {
+        return all.filter(pt => pt.measurement === "calibration" ||
+          (pt.scale === "tensor_scalar" && (pt.representative || pt.measurement === "aggregate")));
+      }
+      return all.filter(pt => pt.measurement === measurement);
+    }
     if (!points.some(point => point.measurement)) return points;
     return points.filter(point => (point.measurement || "main") === measurement);
   }
 
   function pointDetails(point) {
     if (!point.measurement) return [];
+    if (point.measurement === "aggregate") return [tr("原模型路径 · CUDA Event 汇总", "Captured path · CUDA event sum")];
     const fields = [point.measurement === "calibration" ? tr("方阵校准", "Square calibration") : point.phase];
     if (point.batch) fields.push("B" + point.batch);
     if (point.scale) fields.push(({row_col: tr("逐行 × 逐列", "Row × column"), tensor_scalar: tr("双标量", "Two scalars")})[point.scale] || point.scale);
@@ -135,9 +142,7 @@ function mountApp(devices) {
   }
 
   function updateSummary() {
-    const mc = measuredCeiling();
     const oc = officialCeiling();
-    const mp = mc.precisions[precision];
     const op = precisionRoof(oc, precision);
     const points = selectedPoints();
     const unit = units();
@@ -146,16 +151,20 @@ function mountApp(devices) {
     const title = typeof data.title === "string" && data.title !== legacyThorTitle ? data.title.trim() : "";
     setBilingualText(document.querySelector("#report-title"), title || "硬件性能分析", title || "Hardware performance");
     document.querySelector("#report-subtitle").textContent =
-      tr(measured + " 项实测", measured + " measured") + (pending ? tr(" · " + pending + " 项待测", " · " + pending + " pending") : "");
+      tr(measured + " 个点", measured + " points") + (pending ? tr(" · " + pending + " 项待测", " · " + pending + " pending") : "");
     document.querySelector("#report").dataset.precision = precision;
     document.querySelector("#summary-precision").textContent = precision;
-    document.querySelector(".official-key").hidden = !op;
+    const key = document.querySelector(".official-key");
+    key.hidden = !oc?.bandwidth_gbs;
+    const bandwidth = oc?.bandwidth_gbs ? oc.bandwidth_gbs + " GB/s" : tr("未提供", "Unavailable");
+    const compute = op?.roof_tflops ? op.roof_tflops + " " + unit.throughput : tr("未单列", "Not specified");
+    key.textContent = op?.roof_tflops
+      ? tr("理论上限 · ", "Theoretical ceiling · ") + compute + " · " + bandwidth
+      : tr("仅理论带宽 · ", "Bandwidth bound only · ") + bandwidth + tr(" · 算力峰值未单列", " · Compute peak unspecified");
     const items = [
-      [tr("实测算力", "Sustained compute"), mp.roof_tflops.toFixed(2) + " " + unit.throughput],
-      [tr("实测带宽", "Sustained bandwidth"), mc.bandwidth_gbs.toFixed(2) + " GB/s"],
-      [tr("理论算力", "Theoretical compute"), op ? op.roof_tflops + " " + unit.throughput : tr("未提供", "Unavailable")],
-      [tr("理论带宽", "Theoretical bandwidth"), oc?.bandwidth_gbs ? oc.bandwidth_gbs + " GB/s" : tr("未提供", "Unavailable")],
-      [tr("实测拐点", "Measured ridge"), mp.ridge_ai + " " + unit.intensity]
+      [tr("理论算力", "Theoretical compute"), compute],
+      [tr("理论带宽", "Theoretical bandwidth"), bandwidth],
+      [tr("理论拐点", "Theoretical ridge"), op?.ridge_ai ? Number(op.ridge_ai.toFixed(2)) + " " + unit.intensity : "—"]
     ];
     const strip = document.querySelector("#summary-strip");
     strip.replaceChildren(...items.map(([key, value]) => {
@@ -174,8 +183,8 @@ function mountApp(devices) {
     const config = precisionRoof(ceiling, precision);
     const value = row.querySelector(".ceiling-value");
     const attainment = row.querySelector(".attainment-value");
-    attainment.parentElement.hidden = !config;
-    if (!config) {
+    attainment.parentElement.hidden = !config?.roof_tflops;
+    if (!config?.roof_tflops) {
       value.textContent = tr("未提供", "Unavailable");
       attainment.textContent = "";
       return;
@@ -194,8 +203,19 @@ function mountApp(devices) {
     const unit = units();
     reading.measured.textContent = pt.tflops.toFixed(pt.tflops < 5 ? 3 : 1) + " " + unit.throughput;
     reading.axis.textContent = "AI";
-    reading.coordinate.textContent = pt.ai + " " + unit.intensity;
+    reading.coordinate.textContent = Number(pt.ai.toFixed(3)) + " " + unit.intensity;
     const metadata = pointDetails(pt);
+    if (pt.measurement === "aggregate" && pt.scale) {
+      metadata.push(pt.scale === "row_col" ? tr("逐 token × 通道", "Token × channel") : tr("双标量", "Two scalars"));
+    }
+    if (pt.representative && pt.name === "Prefill-Gate") {
+      metadata.push(tr("Gate 单投影，Up 独立执行", "Gate only, Up runs separately"));
+    }
+    if (pt.measurement === "aggregate") {
+      metadata.push(tr("每步 225 个投影，非端到端时延", "225 projections per step, excludes non-Linear work"));
+      metadata.push(pt.boundary === "linear_forward" ? "BF16 Linear" : tr("预打包整数 GEMM 至 BF16 写回", "Prepacked integer GEMM to BF16"));
+      if (Array.isArray(pt.step_ms)) metadata.push(pt.step_ms.filter(Number.isFinite).map(ms => ms.toFixed(3) + " ms").join(" / "));
+    }
     if (pt.layout) metadata.push(pt.layout);
     const cache = {
       cold_sweep_64MiB: tr("64 MiB 缓存驱逐", "64 MiB cache sweep"),
@@ -206,17 +226,14 @@ function mountApp(devices) {
     if (pt.backend) metadata.push(pt.backend);
     if (Number.isFinite(pt.max_throughput)) metadata.push(tr("最大 ", "Max ") + pt.max_throughput.toFixed(3) + " " + unit.throughput);
     if (Number.isFinite(pt.p50_ms)) metadata.push("P50 " + pt.p50_ms.toFixed(6) + " ms");
-    if (pt.samples) metadata.push(tr(pt.samples + " 个样本", pt.samples + " samples"));
+    if (pt.samples) metadata.push(tr(pt.samples + " 个样本", pt.samples + (pt.samples === 1 ? " sample" : " samples")));
     reading.metadata.hidden = !metadata.length;
     reading.metadata.textContent = metadata.join(" · ");
-    showReference(reading.sustained, measuredCeiling(), pt);
     showReference(reading.theoretical, officialCeiling(), pt);
   }
 
   function renderChart() {
-    const mc = measuredCeiling();
     const oc = officialCeiling();
-    const mp = mc.precisions[precision];
     const op = precisionRoof(oc, precision);
     const allPts = selectedPoints();
     const unit = units();
@@ -230,9 +247,9 @@ function mountApp(devices) {
     const bounds = {left: pad.left, right: width - pad.right, top: pad.top, bottom: height - pad.bottom};
     plotBounds = bounds;
 
-    const ridgeX = mp.ridge_ai;
-    const fullX = 1.1 * Math.max(ridgeX, op?.ridge_ai ?? 0, ...activePts.map(pt => pt.ai));
-    const fullY = 1.1 * Math.max(mp.roof_tflops, op?.roof_tflops ?? 0, ...activePts.map(pt => pt.tflops));
+    const ridgeX = op?.roof_tflops ? op.roof_tflops / roofSlope(oc) : null;
+    const fullX = 1.1 * Math.max(1, ridgeX ?? 0, ...activePts.map(pt => pt.ai));
+    const fullY = 1.1 * Math.max(1, op?.roof_tflops ?? 0, ...activePts.map(pt => pt.tflops));
     const [[xMin, xMax], [yMin, yMax]] = zoom ?? [[0, fullX], [0, fullY]];
     resetBtn.setAttribute("aria-disabled", String(!zoom));
 
@@ -294,19 +311,20 @@ function mountApp(devices) {
       }).join(" ");
     };
 
-    if (op) {
+    if (op?.roof_tflops) {
       area.append(svgEl("path", {
         class: "roof-line roof-official", d: buildCurve(oc, op)
       }));
+    } else if (oc?.bandwidth_gbs) {
+      // No validated compute peak. Show the sloped bandwidth bound only.
+      const slope = roofSlope(oc);
+      area.append(svgEl("path", {class: "roof-line roof-official",
+        d: "M" + mapX(xMin) + " " + mapY(xMin * slope) + " L" + mapX(xMax) + " " + mapY(xMax * slope)}));
     }
-    area.append(svgEl("path", {
-      class: "roof-line", d: buildCurve(mc, mp)
-    }));
 
-    // Measured knee marker
-    if (ridgeX >= xMin && ridgeX <= xMax && mp.roof_tflops >= yMin && mp.roof_tflops <= yMax) {
+    if (ridgeX !== null && ridgeX >= xMin && ridgeX <= xMax && op.roof_tflops >= yMin && op.roof_tflops <= yMax) {
       const kx = mapX(ridgeX);
-      const ky = mapY(mp.roof_tflops);
+      const ky = mapY(op.roof_tflops);
       area.append(svgEl("line", {class: "knee-line", x1: kx, x2: kx, y1: ky, y2: bounds.bottom}));
       area.append(svgEl("circle", {class: "knee-dot", cx: kx, cy: ky, r: 3}));
       const kneeLeft = kx > bounds.right - 145;
@@ -335,6 +353,22 @@ function mountApp(devices) {
       marks.append(mark);
       positions.push({pt, px, py, el: mark});
     }
+    // Flag overlapping readings without displacing any measured coordinate.
+    if (allPts.length <= 9) {
+      const clusters = [];
+      for (const {px, py} of positions) {
+        const near = clusters.find(c => Math.hypot(c.x - px, c.y - py) < 10);
+        if (near) near.count += 1;
+        else clusters.push({x: px, y: py, count: 1});
+      }
+      for (const {x, y, count} of clusters) {
+        if (count === 1) continue;
+        const left = x > bounds.right - 38;
+        marks.append(svgEl("text", {class: "knee-label", "pointer-events": "none",
+          x: x + (left ? -10 : 10), y: y < bounds.top + 18 ? y + 18 : y - 9,
+          "text-anchor": left ? "end" : "start"}, "×" + count));
+      }
+    }
     svg.append(marks, svgEl("rect", {class: "zoom-box", visibility: "hidden"}));
 
     const pending = allPts.filter(pt => !(pt.tflops > 0));
@@ -347,12 +381,16 @@ function mountApp(devices) {
       item.className = "legend-item";
       const shape = operatorShape(pt);
       const label = document.createElement("span");
-      const name = operatorName(pt, grouped);
+      const name = grouped && pt.measurement === "aggregate" ? pt.phase : operatorName(pt, grouped);
       label.textContent = grouped ? name : shape || name;
       item.append(label);
       const outside = hasValue && !visibleIds.has(pt.id);
       const caption = shape ? [grouped ? shape : name] : [];
-      caption.push(...pointDetails(pt));
+      if (pt.representative && ["comparison", "scalar"].includes(measurement)) {
+        if (pt.reported_status === "ranking_unstable") caption.push(tr("排名不稳", "Ranking unstable"));
+      } else {
+        caption.push(...pointDetails(pt));
+      }
       if (outside) caption.push(tr("图外", "Outside view"));
       if (!hasValue) caption.push(tr("待重测", "Pending retest"));
       if (caption.length) {
@@ -400,10 +438,18 @@ function mountApp(devices) {
   }
 
   function refreshAll() {
-    const modes = new Set((data.operators[precision] || []).map(point => point.measurement).filter(Boolean));
+    const extra = data.additional_operators?.[precision];
+    const modes = new Set([...data.operators[precision], ...(extra ?? [])].map(pt => pt.measurement).filter(Boolean));
+    if (extra) {
+      modes.add("comparison");
+      if (extra.some(pt => pt.measurement === "aggregate" && pt.scale === "tensor_scalar")) modes.add("scalar");
+    }
     measurementPicker.hidden = modes.size === 0;
-    if (modes.size && !modes.has(measurement)) measurement = modes.has("main") ? "main" : modes.values().next().value;
-    measurementSelect.replaceChildren(...[["main", tr("完整 BF16 输出", "Complete BF16 output")],
+    if (modes.size && !modes.has(measurement)) measurement = extra ? "comparison" : modes.has("main") ? "main" : modes.values().next().value;
+    measurementSelect.replaceChildren(...[
+      ["comparison", modes.has("scalar") ? tr("Thor 对齐 · 逐 token × 通道", "Thor view · Token × channel") : tr("Thor 对齐 · B1", "Thor view · B1")],
+      ["scalar", tr("Thor 对齐 · 双标量", "Thor view · Two scalars")],
+      ["main", tr("全部投影 · B1 和 B64", "All projections · B1 and B64")],
       ["pure", tr("INT32 纯核诊断", "INT32 kernel diagnostics")], ["calibration", tr("方阵校准", "Square calibration")]]
       .filter(([value]) => modes.has(value)).map(([value, label]) => new Option(label, value, false, measurement === value)));
     updateSummary();
@@ -436,10 +482,12 @@ function mountApp(devices) {
     else setBilingualText(option, "未指定硬件", "Unspecified hardware");
     return option;
   }));
+  hardwareSelect.value = initial.id;
   hardwareSelect.disabled = devices.length === 1;
   setPrecisionOptions();
   hardwareSelect.addEventListener("change", () => {
     data = devices[hardwareSelect.selectedIndex].report;
+    measurement = "comparison";
     selectedId = zoom = drag = null;
     setPrecisionOptions();
     refreshAll();
