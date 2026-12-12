@@ -105,7 +105,7 @@ function mountApp(devices) {
 
   function pointDetails(point) {
     if (!point.measurement) return [];
-    if (point.measurement === "aggregate") return [tr("原模型路径 · CUDA Event 汇总", "Captured path · CUDA event sum")];
+    if (point.measurement === "aggregate" && !point.policy) return [tr("原模型路径 · CUDA Event 汇总", "Captured path · CUDA event sum")];
     const fields = [point.measurement === "calibration" ? tr("方阵校准", "Square calibration") : point.phase];
     if (point.batch) fields.push("B" + point.batch);
     if (point.scale) fields.push(({row_col: tr("逐行 × 逐列", "Row × column"), tensor_scalar: tr("双标量", "Two scalars")})[point.scale] || point.scale);
@@ -205,7 +205,7 @@ function mountApp(devices) {
     reading.axis.textContent = "AI";
     reading.coordinate.textContent = Number(pt.ai.toFixed(3)) + " " + unit.intensity;
     const metadata = pointDetails(pt);
-    if (pt.measurement === "aggregate" && pt.scale) {
+    if (pt.measurement === "aggregate" && !pt.policy && pt.scale) {
       metadata.push(pt.scale === "row_col" ? tr("逐 token × 通道", "Token × channel") : tr("双标量", "Two scalars"));
     }
     if (pt.representative && pt.name === "Prefill-Gate") {
@@ -213,20 +213,49 @@ function mountApp(devices) {
     }
     if (pt.measurement === "aggregate") {
       metadata.push(tr("每步 225 个投影，非端到端时延", "225 projections per step, excludes non-Linear work"));
-      metadata.push(pt.boundary === "linear_forward" ? "BF16 Linear" : tr("预打包整数 GEMM 至 BF16 写回", "Prepacked integer GEMM to BF16"));
+      metadata.push(precision === "BF16" ? "BF16 Linear" : tr("预打包整数 GEMM 至 BF16 写回", "Prepacked integer GEMM to BF16"));
+      const plan = {
+        per_signature_best: tr("逐投影 P50 第一名组合", "First-ranked projection set"),
+        per_signature_runner_up: tr("逐投影 P50 第二名组合", "Runner-up projection set"),
+        original: tr("原始实现", "Original implementation")
+      }[pt.policy];
+      if (plan) metadata.push(plan);
       if (Array.isArray(pt.step_ms)) metadata.push(pt.step_ms.filter(Number.isFinite).map(ms => ms.toFixed(3) + " ms").join(" / "));
     }
     if (pt.layout) metadata.push(pt.layout);
     const cache = {
       cold_sweep_64MiB: tr("64 MiB 缓存驱逐", "64 MiB cache sweep"),
       warm_common_anchor: tr("公共热态锚点", "Common warm-up anchor"),
+      model_step: tr("真实前向 · Linear 计时求和", "Live forward · Sum of Linear timings"),
       "Resident calibration inputs": tr("校准输入常驻", "Resident calibration inputs")
     }[pt.cache];
     if (cache || pt.cache) metadata.push(cache || pt.cache);
     if (pt.backend) metadata.push(pt.backend);
+    const config = pt.config;
+    if (config) {
+      if (Array.isArray(config.tile)) metadata.push("Tile " + config.tile.join("×"));
+      if (Number.isInteger(config.algorithm)) metadata.push("Algo " + config.algorithm + " / Tile ID " + config.tile_id + " / Stages ID " + config.stages_id);
+      if (config.stages) metadata.push("Stages " + config.stages);
+      if (config.warps) metadata.push("Warps " + config.warps);
+      if (config.group) metadata.push("Group " + config.group);
+      if (Number.isInteger(config.swizzle)) metadata.push("Swizzle " + config.swizzle);
+      if (config.scheduler) metadata.push(config.scheduler);
+      if (config.split > 1) metadata.push("Split-K " + config.split);
+      if (config.path === "evt_bf16") metadata.push(tr("融合缩放写回", "Fused scale and store"));
+      if (config.path === "multi_kernel_epilogue") metadata.push(tr("含独立反量化", "Includes separate dequantization"));
+    }
+    if (pt.compared_plans) metadata.push(tr(pt.compared_plans + " 组同场比较", pt.compared_plans + " finalists"));
     if (Number.isFinite(pt.max_throughput)) metadata.push(tr("最大 ", "Max ") + pt.max_throughput.toFixed(3) + " " + unit.throughput);
     if (Number.isFinite(pt.p50_ms)) metadata.push("P50 " + pt.p50_ms.toFixed(6) + " ms");
+    if (pt.baseline_p50_ms > 0 && Number.isFinite(pt.p50_ms)) {
+      const before = pt.baseline_p50_ms;
+      const saved = 100 * (before - pt.p50_ms) / before;
+      const label = pt.policy ? tr("同场原实现", "Original in same run") : tr("同场原配置", "Previous config in same run");
+      metadata.push(label + " " + before.toFixed(5) + " ms");
+      if (saved >= 0.05) metadata.push(tr("P50 缩短 ", "P50 reduction ") + saved.toFixed(1) + "%");
+    }
     if (pt.samples) metadata.push(tr(pt.samples + " 个样本", pt.samples + (pt.samples === 1 ? " sample" : " samples")));
+    if (pt.replay_samples) metadata.push(tr("独立回放 " + pt.replay_samples + " 轮", pt.replay_samples + " independent replay rounds"));
     reading.metadata.hidden = !metadata.length;
     reading.metadata.textContent = metadata.join(" · ");
     showReference(reading.theoretical, officialCeiling(), pt);
@@ -386,7 +415,8 @@ function mountApp(devices) {
       item.append(label);
       const outside = hasValue && !visibleIds.has(pt.id);
       const caption = shape ? [grouped ? shape : name] : [];
-      if (pt.representative && ["comparison", "scalar"].includes(measurement)) {
+      if ((pt.representative || pt.policy || pt.replay_samples) && ["comparison", "scalar"].includes(measurement)) {
+        if (pt.measurement === "calibration") caption.push(pt.output_dtype);
         if (pt.reported_status === "ranking_unstable") caption.push(tr("排名不稳", "Ranking unstable"));
       } else {
         caption.push(...pointDetails(pt));

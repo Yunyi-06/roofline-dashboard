@@ -457,25 +457,46 @@
         "k": 4096,
         "shape": "4096 × 4096 × 4096",
         "ai": 1365.3333333333333,
-        "tflops": 20.561683207628647,
+        "tflops": 29.84907871073714,
         "ops": 137438953472,
         "bytes": {
           "a": 33554432,
           "weight": 33554432,
-          "output": 33554432
+          "output": 33554432,
+          "scales": 0,
+          "logical_padding": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 100663296,
-        "max_throughput": 20.6598649479213,
-        "p50_ms": 6.6721445719401045,
-        "samples": 3,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "max_throughput": 34.59721403566339,
+        "p50_ms": 4.2290239334106445,
+        "samples": 21,
+        "source_id": "20261212T144255Z_agx_27",
         "id": "square-4096",
         "name": "Square 4096³",
         "measurement": "calibration",
-        "backend": "CUTLASS",
+        "backend": "cublaslt",
         "output_dtype": "BF16",
         "layout": "Row-major A / column-major logical W",
-        "cache": "Resident calibration inputs"
+        "cache": "warm_common_anchor",
+        "reported_status": "tied",
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 23,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 4,
+          "waves": 32.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "absolute_latency_variation": false,
+        "replay_samples": 7
       },
       {
         "m": 8192,
@@ -483,25 +504,46 @@
         "k": 8192,
         "shape": "8192 × 8192 × 8192",
         "ai": 2730.6666666666665,
-        "tflops": 15.453607991060617,
+        "tflops": 33.29916743167765,
         "ops": 1099511627776,
         "bytes": {
           "a": 134217728,
           "weight": 134217728,
-          "output": 134217728
+          "output": 134217728,
+          "scales": 0,
+          "logical_padding": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 402653184,
-        "max_throughput": 15.490428161746438,
-        "p50_ms": 71.151611328125,
-        "samples": 3,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "max_throughput": 33.373354306817674,
+        "p50_ms": 33.014976501464844,
+        "samples": 21,
+        "source_id": "20261212T144255Z_agx_27",
         "id": "square-8192",
         "name": "Square 8192³",
         "measurement": "calibration",
-        "backend": "CUTLASS",
+        "backend": "cublaslt",
         "output_dtype": "BF16",
         "layout": "Row-major A / column-major logical W",
-        "cache": "Resident calibration inputs"
+        "cache": "warm_common_anchor",
+        "reported_status": "stable_winner",
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 24,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 3,
+          "waves": 128.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "absolute_latency_variation": false,
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -509,7 +551,7 @@
         "k": 4096,
         "shape": "2048 × 4096 × 4096",
         "ai": 1024.0,
-        "tflops": 35.753787264459746,
+        "tflops": 30.811333654082297,
         "ops": 68719476736,
         "bytes": {
           "a": 16777216,
@@ -521,10 +563,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 67108864,
-        "max_throughput": 38.54754414719327,
-        "p50_ms": 1.8318400382995605,
+        "max_throughput": 38.01663456763296,
+        "p50_ms": 2.1973440647125244,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "35bd00badd56d631e2939e02/BF16/bf16",
         "name": "Prefill-Q",
         "phase": "Prefill",
@@ -537,8 +579,24 @@
         "backend": "cublaslt",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": false,
-        "representative": true
+        "absolute_latency_variation": true,
+        "representative": true,
+        "baseline_p50_ms": 2.206943988800049,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 23,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 6,
+          "waves": 16.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -546,7 +604,7 @@
         "k": 4096,
         "shape": "2048 × 4096 × 4096",
         "ai": 1024.0,
-        "tflops": 37.77326688126816,
+        "tflops": 37.56983929886537,
         "ops": 68719476736,
         "bytes": {
           "a": 16777216,
@@ -558,10 +616,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 67108864,
-        "max_throughput": 38.546850772234826,
-        "p50_ms": 1.8248640298843384,
+        "max_throughput": 37.768578249598015,
+        "p50_ms": 1.8264319896697998,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "a7d97ff4f111c4b2ea81172d/BF16/bf16",
         "name": "Prefill-O",
         "phase": "Prefill",
@@ -575,7 +633,23 @@
         "cache": "warm_common_anchor",
         "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 1.8264319896697998,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 24,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 5,
+          "waves": 16.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -583,7 +657,7 @@
         "k": 4096,
         "shape": "2048 × 14336 × 4096",
         "ai": 1246.608695652174,
-        "tflops": 29.22000228778063,
+        "tflops": 32.24374167683927,
         "ops": 240518168576,
         "bytes": {
           "a": 16777216,
@@ -595,10 +669,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 192937984,
-        "max_throughput": 33.74106146851736,
-        "p50_ms": 7.506336212158203,
+        "max_throughput": 33.37385666081143,
+        "p50_ms": 7.365632057189941,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "83c76407122bfef40a85de63/BF16/bf16",
         "name": "Prefill-Gate",
         "phase": "Prefill",
@@ -608,11 +682,28 @@
         "scale": null,
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 14336 leading strides",
-        "backend": "cublaslt",
+        "backend": "triton",
         "cache": "warm_common_anchor",
-        "reported_status": "ranking_unstable",
+        "reported_status": "tied",
         "absolute_latency_variation": true,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 7.454783916473389,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 2,
+          "warps": 4,
+          "group": 4,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -620,7 +711,7 @@
         "k": 14336,
         "shape": "2048 × 4096 × 14336",
         "ai": 1246.608695652174,
-        "tflops": 31.152832527087174,
+        "tflops": 31.16047544224264,
         "ops": 240518168576,
         "bytes": {
           "a": 58720256,
@@ -632,10 +723,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 192937984,
-        "max_throughput": 31.195677450681917,
-        "p50_ms": 7.717631816864014,
+        "max_throughput": 31.19036878271107,
+        "p50_ms": 7.717504024505615,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "774fa2cc34fdcc48eff5320c/BF16/bf16",
         "name": "Prefill-Down",
         "phase": "Prefill",
@@ -649,7 +740,23 @@
         "cache": "warm_common_anchor",
         "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 7.717504024505615,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 23,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 0,
+          "custom": 0,
+          "rank": 22,
+          "waves": 16.0,
+          "source": "capability_expansion",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -657,7 +764,7 @@
         "k": 4096,
         "shape": "1 × 4096 × 4096",
         "ai": 0.9995119570522206,
-        "tflops": 0.15774998138836227,
+        "tflops": 0.15932747065912717,
         "ops": 33554432,
         "bytes": {
           "a": 8192,
@@ -669,10 +776,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 33570816,
-        "max_throughput": 0.15856283485453687,
-        "p50_ms": 0.21270400285720825,
+        "max_throughput": 0.16018576183959454,
+        "p50_ms": 0.21040000021457672,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "05c2374dcb3b50332256b15a/BF16/bf16",
         "name": "Decode-Q",
         "phase": "Decode",
@@ -686,7 +793,24 @@
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 0.21081599593162537,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            16,
+            256,
+            32
+          ],
+          "stages": 3,
+          "warps": 4,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "id": "BF16-bf16-prefill-linear",
@@ -699,22 +823,30 @@
         "scale": null,
         "origin": "captured",
         "output_dtype": "BF16",
-        "boundary": "linear_forward",
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "boundary": "live_linear_cuda_event_sum",
+        "source_id": "20261212T144255Z_agx_27",
         "ops": 28588352995328,
         "bytes": {
           "a": 5100281856,
           "weight": 15009316864,
           "output": 5637401088,
-          "scales": 0
+          "scales": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 25746999808,
         "ai": 1110.3566710108548,
-        "tflops": 14.269605650706723,
-        "samples": 1,
-        "step_ms": [
-          2003.4438018202782
-        ]
+        "tflops": 28.450384418239363,
+        "samples": 21,
+        "baseline_p50_ms": 1703.9317769408226,
+        "reported_status": "tied",
+        "policy": "per_signature_runner_up",
+        "absolute_latency_variation": false,
+        "cache": "model_step",
+        "compared_plans": 3,
+        "p50_ms": 1072.6988497078419,
+        "max_throughput": 32.50668721107727,
+        "replay_samples": 7
       },
       {
         "id": "BF16-bf16-decode-linear",
@@ -727,23 +859,30 @@
         "scale": null,
         "origin": "captured",
         "output_dtype": "BF16",
-        "boundary": "linear_forward",
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "boundary": "live_linear_cuda_event_sum",
+        "source_id": "20261212T144255Z_agx_27",
         "ops": 15009316864,
         "bytes": {
           "a": 2498560,
           "weight": 15009316864,
           "output": 3009024,
-          "scales": 0
+          "scales": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 15014824448,
         "ai": 0.9996331902501375,
-        "tflops": 0.13627527010185808,
-        "samples": 2,
-        "step_ms": [
-          109.82124837487936,
-          110.45814425125718
-        ]
+        "tflops": 0.14207036153488214,
+        "samples": 21,
+        "baseline_p50_ms": 112.8379686139524,
+        "reported_status": "tied",
+        "policy": "original",
+        "absolute_latency_variation": false,
+        "cache": "model_step",
+        "compared_plans": 3,
+        "p50_ms": 112.8379686139524,
+        "max_throughput": 0.1656419959598222,
+        "replay_samples": 7
       }
     ],
     "INT8": [
@@ -753,27 +892,53 @@
         "k": 4096,
         "shape": "4096 × 4096 × 4096",
         "ai": 1365.3333333333333,
-        "tflops": 39.136932356165524,
+        "tflops": 52.439952835956994,
         "ops": 137438953472,
         "bytes": {
           "a": 16777216,
           "weight": 16777216,
-          "output": 67108864
+          "output": 67108864,
+          "scales": 0,
+          "logical_padding": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 100663296,
-        "max_throughput": 39.25613551750783,
-        "p50_ms": 3.5016393025716144,
-        "samples": 3,
-        "attainment": 0.4604344983078297,
+        "max_throughput": 62.651776769228775,
+        "p50_ms": 2.241055965423584,
+        "samples": 21,
+        "attainment": 0.616940621599494,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "square-4096",
         "name": "Square 4096³",
         "measurement": "calibration",
-        "backend": "CUTLASS",
+        "backend": "cutlass_profiler",
         "output_dtype": "INT32",
         "layout": "Row-major A / column-major logical W",
-        "cache": "Resident calibration inputs"
+        "cache": "warm_common_anchor",
+        "reported_status": "tied",
+        "compared_plans": 6,
+        "config": {
+          "kernel": "cutlass_tensorop_i16832gemm_s8_256x128_64x3_tn_align16",
+          "index": 0,
+          "tile": [
+            256,
+            128,
+            64
+          ],
+          "stages": 3,
+          "align_a": 16,
+          "align_b": 16,
+          "swizzle": "template_bound",
+          "transposed_problem": true,
+          "split": 1,
+          "scheduler": "plain",
+          "path": "single_kernel",
+          "initialize_workspace_per_call": false
+        },
+        "absolute_latency_variation": true,
+        "replay_samples": 7
       },
       {
         "m": 8192,
@@ -781,27 +946,53 @@
         "k": 8192,
         "shape": "8192 × 8192 × 8192",
         "ai": 2730.6666666666665,
-        "tflops": 28.82640402066521,
+        "tflops": 57.90800104427137,
         "ops": 1099511627776,
         "bytes": {
           "a": 67108864,
           "weight": 67108864,
-          "output": 268435456
+          "output": 268435456,
+          "scales": 0,
+          "logical_padding": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 402653184,
-        "max_throughput": 32.50024049203679,
-        "p50_ms": 39.21018981933594,
-        "samples": 3,
-        "attainment": 0.33913416494900245,
+        "max_throughput": 63.048513179121755,
+        "p50_ms": 17.561023712158203,
+        "samples": 21,
+        "attainment": 0.6812706005208397,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "square-8192",
         "name": "Square 8192³",
         "measurement": "calibration",
-        "backend": "CUTLASS",
+        "backend": "cutlass_profiler",
         "output_dtype": "INT32",
         "layout": "Row-major A / column-major logical W",
-        "cache": "Resident calibration inputs"
+        "cache": "warm_common_anchor",
+        "reported_status": "stable_winner",
+        "compared_plans": 6,
+        "config": {
+          "kernel": "cutlass_tensorop_i16832gemm_s8_256x128_64x3_tn_align16",
+          "index": 0,
+          "tile": [
+            256,
+            128,
+            64
+          ],
+          "stages": 3,
+          "align_a": 16,
+          "align_b": 16,
+          "swizzle": "template_bound",
+          "transposed_problem": true,
+          "split": 1,
+          "scheduler": "plain",
+          "path": "single_kernel",
+          "initialize_workspace_per_call": false
+        },
+        "absolute_latency_variation": false,
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -809,7 +1000,7 @@
         "k": 4096,
         "shape": "2048 × 4096 × 4096",
         "ai": 1637.4405621706032,
-        "tflops": 53.535471823797025,
+        "tflops": 62.623177267683246,
         "ops": 68719476736,
         "bytes": {
           "a": 8388608,
@@ -821,12 +1012,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 41967616,
-        "max_throughput": 54.00843940992194,
-        "p50_ms": 1.2838399410247803,
+        "max_throughput": 64.72223483110933,
+        "p50_ms": 1.1079679727554321,
         "samples": 21,
-        "attainment": 0.629829080279965,
+        "attainment": 0.7367432619727441,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "481b6616ad1bac5b9598d138/INT8/row_col",
         "name": "Prefill-Q",
         "phase": "Prefill",
@@ -838,9 +1029,25 @@
         "layout": "A 4096 / W 4096 / D 4096 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
-        "absolute_latency_variation": false,
-        "representative": true
+        "reported_status": "tied",
+        "absolute_latency_variation": true,
+        "representative": true,
+        "baseline_p50_ms": 1.3080960512161255,
+        "compared_plans": 7,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -848,7 +1055,7 @@
         "k": 4096,
         "shape": "2048 × 4096 × 4096",
         "ai": 1637.4405621706032,
-        "tflops": 53.56792573978025,
+        "tflops": 61.668229572539005,
         "ops": 68719476736,
         "bytes": {
           "a": 8388608,
@@ -860,12 +1067,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 41967616,
-        "max_throughput": 54.97909958641491,
-        "p50_ms": 1.293503999710083,
+        "max_throughput": 64.15953163396276,
+        "p50_ms": 1.1154240369796753,
         "samples": 21,
-        "attainment": 0.6302108910562383,
+        "attainment": 0.7255085832063413,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "f5ce93c27beae057fd3b794e/INT8/row_col",
         "name": "Prefill-O",
         "phase": "Prefill",
@@ -877,9 +1084,25 @@
         "layout": "A 4096 / W 4096 / D 4096 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
-        "absolute_latency_variation": true,
-        "representative": true
+        "reported_status": "tied",
+        "absolute_latency_variation": false,
+        "representative": true,
+        "baseline_p50_ms": 1.391808032989502,
+        "compared_plans": 7,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -887,7 +1110,7 @@
         "k": 4096,
         "shape": "2048 × 14336 × 4096",
         "ai": 1910.4716293597085,
-        "tflops": 54.90701467737901,
+        "tflops": 64.01028109282062,
         "ops": 240518168576,
         "bytes": {
           "a": 8388608,
@@ -899,12 +1122,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 125894656,
-        "max_throughput": 55.01894272290092,
-        "p50_ms": 4.377664089202881,
+        "max_throughput": 64.35812780590501,
+        "p50_ms": 3.758239984512329,
         "samples": 21,
-        "attainment": 0.6459648785574001,
+        "attainment": 0.753062130503772,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "4f447c5a77c25b3ceb0c428d/INT8/row_col",
         "name": "Prefill-Gate",
         "phase": "Prefill",
@@ -916,9 +1139,25 @@
         "layout": "A 4096 / W 4096 / D 14336 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
+        "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 4.416863918304443,
+        "compared_plans": 3,
+        "config": {
+          "index": 7,
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -926,7 +1165,7 @@
         "k": 14336,
         "shape": "2048 × 4096 × 14336",
         "ai": 1398.434293879495,
-        "tflops": 64.45471433829529,
+        "tflops": 68.32208975173491,
         "ops": 240518168576,
         "bytes": {
           "a": 29360128,
@@ -938,12 +1177,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 171991040,
-        "max_throughput": 67.09927847649082,
-        "p50_ms": 3.632960081100464,
+        "max_throughput": 68.46658057253877,
+        "p50_ms": 3.5184640884399414,
         "samples": 21,
-        "attainment": 0.758290756921121,
+        "attainment": 0.8037892911968813,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "22b06e8cdfccdb7aa02c28c0/INT8/row_col",
         "name": "Prefill-Down",
         "phase": "Prefill",
@@ -957,7 +1196,23 @@
         "cache": "warm_common_anchor",
         "reported_status": "stable_winner",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 3.5184640884399414,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 21,
+          "tile_id": 23,
+          "stages_id": 21,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 0,
+          "custom": 0,
+          "rank": 18,
+          "waves": 16.0,
+          "source": "capability_expansion",
+          "path": "multi_kernel_epilogue"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -965,7 +1220,7 @@
         "k": 4096,
         "shape": "1 × 4096 × 4096",
         "ai": 1.996587387328206,
-        "tflops": 0.27765550432432645,
+        "tflops": 0.2728297452795895,
         "ops": 33554432,
         "bytes": {
           "a": 4096,
@@ -977,12 +1232,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 16805892,
-        "max_throughput": 0.281572506387556,
-        "p50_ms": 0.12019199877977371,
+        "max_throughput": 0.2771078266397699,
+        "p50_ms": 0.1231359988451004,
         "samples": 21,
-        "attainment": 0.6790285142604499,
+        "attainment": 0.6672267385229192,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "cf3d5b1d501be63fd2b1480c/INT8/row_col",
         "name": "Decode-Q",
         "phase": "Decode",
@@ -996,7 +1251,23 @@
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 0.12332800030708313,
+        "compared_plans": 7,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "id": "INT8-row_col-prefill-linear",
@@ -1009,24 +1280,32 @@
         "scale": "row_col",
         "origin": "captured",
         "output_dtype": "BF16",
-        "boundary": "prepacked_native_evt",
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "boundary": "live_linear_cuda_event_sum",
+        "source_id": "20261212T144255Z_agx_27",
         "ops": 28588352995328,
         "bytes": {
           "a": 2550140928,
           "weight": 7504658432,
           "output": 5637401088,
-          "scales": 7853060
+          "scales": 7853060,
+          "intermediate_read_write": 2147483648,
+          "split_k_reduction": 0
         },
-        "total_bytes": 15700053508,
-        "ai": 1820.9079975912653,
-        "tflops": 27.408528617193294,
-        "samples": 1,
-        "step_ms": [
-          1043.0458852648735
-        ],
-        "attainment": 0.32245327784933286,
-        "above_roof": false
+        "total_bytes": 17847537156,
+        "ai": 1601.8094118782737,
+        "tflops": 53.17091989961963,
+        "samples": 21,
+        "attainment": 0.6255402341131722,
+        "above_roof": false,
+        "baseline_p50_ms": 1252.0842237472534,
+        "reported_status": "tied",
+        "policy": "per_signature_runner_up",
+        "absolute_latency_variation": false,
+        "cache": "model_step",
+        "compared_plans": 3,
+        "p50_ms": 556.2141755819321,
+        "max_throughput": 60.815409510011506,
+        "replay_samples": 7
       },
       {
         "id": "INT8-row_col-decode-linear",
@@ -1039,25 +1318,32 @@
         "scale": "row_col",
         "origin": "captured",
         "output_dtype": "BF16",
-        "boundary": "prepacked_native_evt",
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "boundary": "live_linear_cuda_event_sum",
+        "source_id": "20261212T144255Z_agx_27",
         "ops": 15009316864,
         "bytes": {
           "a": 1249280,
           "weight": 7504658432,
           "output": 3009024,
-          "scales": 6018948
+          "scales": 6018948,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 7514935684,
         "ai": 1.9972648463188098,
-        "tflops": 0.26689515876803677,
-        "samples": 2,
-        "step_ms": [
-          54.45859216526151,
-          58.01491191238165
-        ],
-        "attainment": 0.6524918414420606,
-        "above_roof": false
+        "tflops": 0.25279076734190165,
+        "samples": 21,
+        "attainment": 0.618010135679623,
+        "above_roof": false,
+        "baseline_p50_ms": 59.0793920699507,
+        "reported_status": "tied",
+        "policy": "original",
+        "absolute_latency_variation": false,
+        "cache": "model_step",
+        "compared_plans": 3,
+        "p50_ms": 59.0793920699507,
+        "max_throughput": 0.2710978419539644,
+        "replay_samples": 7
       }
     ],
     "INT4": [
@@ -1067,25 +1353,51 @@
         "k": 4096,
         "shape": "4096 × 4096 × 4096",
         "ai": 1638.4,
-        "tflops": 70.76013918904172,
+        "tflops": 117.54808449518295,
         "ops": 137438953472,
         "bytes": {
           "a": 8388608.0,
           "weight": 8388608.0,
-          "output": 67108864
+          "output": 67108864,
+          "scales": 0,
+          "logical_padding": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 83886080.0,
-        "max_throughput": 70.99747093872902,
-        "p50_ms": 1.936170540603937,
-        "samples": 3,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "max_throughput": 121.44340463766815,
+        "p50_ms": 1.1709120273590088,
+        "samples": 21,
+        "source_id": "20261212T144255Z_agx_27",
         "id": "square-4096",
         "name": "Square 4096³",
         "measurement": "calibration",
-        "backend": "CUTLASS",
+        "backend": "cutlass_profiler",
         "output_dtype": "INT32",
         "layout": "Row-major A / column-major logical W",
-        "cache": "Resident calibration inputs"
+        "cache": "warm_common_anchor",
+        "reported_status": "stable_winner",
+        "compared_plans": 2,
+        "config": {
+          "kernel": "cutlass_tensorop_i16864gemm_s4_128x128_128x5_tn_align32",
+          "index": 1,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 5,
+          "align_a": 32,
+          "align_b": 32,
+          "swizzle": "template_bound",
+          "transposed_problem": true,
+          "split": 1,
+          "scheduler": "plain",
+          "path": "single_kernel",
+          "initialize_workspace_per_call": false
+        },
+        "absolute_latency_variation": false,
+        "replay_samples": 7
       },
       {
         "m": 8192,
@@ -1093,25 +1405,46 @@
         "k": 8192,
         "shape": "8192 × 8192 × 8192",
         "ai": 3276.8,
-        "tflops": 59.78057255255073,
+        "tflops": 96.60429173538499,
         "ops": 1099511627776,
         "bytes": {
           "a": 33554432.0,
           "weight": 33554432.0,
-          "output": 268435456
+          "output": 268435456,
+          "scales": 0,
+          "logical_padding": 0,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 335544320.0,
-        "max_throughput": 60.17460407008686,
-        "p50_ms": 18.43345896402995,
-        "samples": 3,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "max_throughput": 114.44396049189507,
+        "p50_ms": 12.963359832763672,
+        "samples": 21,
+        "source_id": "20261212T144255Z_agx_27",
         "id": "square-8192",
         "name": "Square 8192³",
         "measurement": "calibration",
-        "backend": "CUTLASS",
+        "backend": "cutlass",
         "output_dtype": "INT32",
         "layout": "Row-major A / column-major logical W",
-        "cache": "Resident calibration inputs"
+        "cache": "warm_common_anchor",
+        "reported_status": "tied",
+        "compared_plans": 2,
+        "config": {
+          "index": 7,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "single_kernel"
+        },
+        "absolute_latency_variation": true,
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -1119,7 +1452,7 @@
         "k": 4096,
         "shape": "2048 × 4096 × 4096",
         "ai": 2338.613883468079,
-        "tflops": 89.28998012359114,
+        "tflops": 116.56891781347626,
         "ops": 68719476736,
         "bytes": {
           "a": 4194304.0,
@@ -1131,10 +1464,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 29384704.0,
-        "max_throughput": 93.85445159722148,
-        "p50_ms": 0.7766720056533813,
+        "max_throughput": 124.1319998021986,
+        "p50_ms": 0.593824028968811,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "ac156276d087c3a3504fad8a/INT4/row_col",
         "name": "Prefill-Q",
         "phase": "Prefill",
@@ -1146,9 +1479,25 @@
         "layout": "A 4096 / W 4096 / D 4096 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
-        "absolute_latency_variation": false,
-        "representative": true
+        "reported_status": "tied",
+        "absolute_latency_variation": true,
+        "representative": true,
+        "baseline_p50_ms": 0.7279040217399597,
+        "compared_plans": 3,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -1156,7 +1505,7 @@
         "k": 4096,
         "shape": "2048 × 4096 × 4096",
         "ai": 2338.613883468079,
-        "tflops": 93.44888660171041,
+        "tflops": 116.22265817949729,
         "ops": 68719476736,
         "bytes": {
           "a": 4194304.0,
@@ -1168,10 +1517,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 29384704.0,
-        "max_throughput": 99.02626458465849,
-        "p50_ms": 0.737824022769928,
+        "max_throughput": 123.7029755441823,
+        "p50_ms": 0.593887984752655,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "e470646d14da615cb14ea34c/INT4/row_col",
         "name": "Prefill-O",
         "phase": "Prefill",
@@ -1183,9 +1532,25 @@
         "layout": "A 4096 / W 4096 / D 4096 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
+        "reported_status": "tied",
         "absolute_latency_variation": true,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 0.7489280104637146,
+        "compared_plans": 3,
+        "config": {
+          "index": 8,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 8,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -1193,7 +1558,7 @@
         "k": 4096,
         "shape": "2048 × 14336 × 4096",
         "ai": 2604.69552874379,
-        "tflops": 87.76796106308142,
+        "tflops": 123.5500173341741,
         "ops": 240518168576,
         "bytes": {
           "a": 4194304.0,
@@ -1205,10 +1570,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 92340224.0,
-        "max_throughput": 100.41673645569473,
-        "p50_ms": 2.441215991973877,
+        "max_throughput": 125.82560895957928,
+        "p50_ms": 1.9544960260391235,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "25c0798151fc2b42e29e76c7/INT4/row_col",
         "name": "Prefill-Gate",
         "phase": "Prefill",
@@ -1221,8 +1586,24 @@
         "backend": "cutlass",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": false,
-        "representative": true
+        "absolute_latency_variation": true,
+        "representative": true,
+        "baseline_p50_ms": 2.35152006149292,
+        "compared_plans": 3,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -1230,7 +1611,7 @@
         "k": 14336,
         "shape": "2048 × 4096 × 14336",
         "ai": 3953.161168708765,
-        "tflops": 109.88751132866606,
+        "tflops": 124.10578417044653,
         "ops": 240518168576,
         "bytes": {
           "a": 14680064.0,
@@ -1242,10 +1623,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 60841984.0,
-        "max_throughput": 110.33591174440018,
-        "p50_ms": 2.1878719329833984,
+        "max_throughput": 125.01152508223082,
+        "p50_ms": 1.937567949295044,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "3afba29f9df1d1473e7839c0/INT4/row_col",
         "name": "Prefill-Down",
         "phase": "Prefill",
@@ -1257,9 +1638,25 @@
         "layout": "A 14336 / W 14336 / D 4096 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
+        "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 2.506848096847534,
+        "compared_plans": 3,
+        "config": {
+          "index": 7,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1267,7 +1664,7 @@
         "k": 4096,
         "shape": "1 × 4096 × 4096",
         "ai": 3.9873429574642945,
-        "tflops": 0.4432567565643741,
+        "tflops": 0.45111305768435167,
         "ops": 33554432,
         "bytes": {
           "a": 2048.0,
@@ -1279,10 +1676,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 8415236.0,
-        "max_throughput": 0.45373260254502706,
-        "p50_ms": 0.07593599706888199,
+        "max_throughput": 0.4564980353199618,
+        "p50_ms": 0.07427199929952621,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "9489245fb3003120d5a1ea5f/INT4/row_col",
         "name": "Decode-Q",
         "phase": "Decode",
@@ -1296,7 +1693,23 @@
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
         "absolute_latency_variation": false,
-        "representative": true
+        "representative": true,
+        "baseline_p50_ms": 0.07516799867153168,
+        "compared_plans": 3,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "id": "INT4-row_col-prefill-linear",
@@ -1309,22 +1722,30 @@
         "scale": "row_col",
         "origin": "captured",
         "output_dtype": "BF16",
-        "boundary": "prepacked_native_evt",
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "boundary": "live_linear_cuda_event_sum",
+        "source_id": "20261212T144255Z_agx_27",
         "ops": 28588352995328,
         "bytes": {
           "a": 1275070464.0,
           "weight": 3752329216.0,
           "output": 5637401088,
-          "scales": 7853060
+          "scales": 7853060,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 10672653828.0,
         "ai": 2678.654574209619,
-        "tflops": 65.25457028628544,
-        "samples": 1,
-        "step_ms": [
-          438.1049920320511
-        ]
+        "tflops": 110.18345506510893,
+        "samples": 21,
+        "baseline_p50_ms": 483.1115512251854,
+        "reported_status": "tied",
+        "policy": "per_signature_runner_up",
+        "absolute_latency_variation": false,
+        "cache": "model_step",
+        "compared_plans": 3,
+        "p50_ms": 249.93439923226833,
+        "max_throughput": 122.63376977234296,
+        "replay_samples": 7
       },
       {
         "id": "INT4-row_col-decode-linear",
@@ -1337,23 +1758,30 @@
         "scale": "row_col",
         "origin": "captured",
         "output_dtype": "BF16",
-        "boundary": "prepacked_native_evt",
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "boundary": "live_linear_cuda_event_sum",
+        "source_id": "20261212T144255Z_agx_27",
         "ops": 15009316864,
         "bytes": {
           "a": 624640.0,
           "weight": 3752329216.0,
           "output": 3009024,
-          "scales": 6018948
+          "scales": 6018948,
+          "intermediate_read_write": 0,
+          "split_k_reduction": 0
         },
         "total_bytes": 3761981828.0,
         "ai": 3.989736673443602,
-        "tflops": 0.43224201218228236,
-        "samples": 2,
-        "step_ms": [
-          33.655551897361875,
-          35.793120101094246
-        ]
+        "tflops": 0.4160144080992382,
+        "samples": 21,
+        "baseline_p50_ms": 35.71017608232796,
+        "reported_status": "tied",
+        "policy": "per_signature_best",
+        "absolute_latency_variation": false,
+        "cache": "model_step",
+        "compared_plans": 3,
+        "p50_ms": 35.46385601721704,
+        "max_throughput": 0.4377443991037197,
+        "replay_samples": 7
       }
     ]
   },
@@ -1365,7 +1793,7 @@
         "k": 4096,
         "shape": "2048 × 1024 × 4096",
         "ai": 585.1428571428571,
-        "tflops": 34.475654956696474,
+        "tflops": 34.46206709910863,
         "ops": 17179869184,
         "bytes": {
           "a": 16777216,
@@ -1377,10 +1805,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 29360128,
-        "max_throughput": 37.415215490514,
-        "p50_ms": 0.5023040175437927,
+        "max_throughput": 34.73094292485679,
+        "p50_ms": 0.49827200174331665,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "61749b00ff82dd88335f309c/BF16/bf16",
         "name": "k_proj",
         "phase": "Prefill",
@@ -1393,7 +1821,23 @@
         "backend": "cublaslt",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": true
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.49827200174331665,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 23,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 7,
+          "waves": 4.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -1401,7 +1845,7 @@
         "k": 4096,
         "shape": "2048 × 1024 × 4096",
         "ai": 585.1428571428571,
-        "tflops": 34.353455712314876,
+        "tflops": 34.31041393088352,
         "ops": 17179869184,
         "bytes": {
           "a": 16777216,
@@ -1413,10 +1857,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 29360128,
-        "max_throughput": 34.56102278235616,
-        "p50_ms": 0.499424010515213,
+        "max_throughput": 34.760176579454,
+        "p50_ms": 0.4991999864578247,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "af2a05977e56c1f745260fbf/BF16/bf16",
         "name": "v_proj",
         "phase": "Prefill",
@@ -1429,7 +1873,23 @@
         "backend": "cublaslt",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.500544011592865,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 23,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 7,
+          "waves": 4.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -1437,7 +1897,7 @@
         "k": 4096,
         "shape": "2048 × 14336 × 4096",
         "ai": 1246.608695652174,
-        "tflops": 33.13562805011115,
+        "tflops": 28.52246076844722,
         "ops": 240518168576,
         "bytes": {
           "a": 16777216,
@@ -1449,10 +1909,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 192937984,
-        "max_throughput": 34.09693759944566,
-        "p50_ms": 7.21120023727417,
+        "max_throughput": 33.48193837075117,
+        "p50_ms": 7.51423978805542,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "9f628e498ca57ad18ce41485/BF16/bf16",
         "name": "up_proj",
         "phase": "Prefill",
@@ -1465,7 +1925,23 @@
         "backend": "cublaslt",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": true
+        "absolute_latency_variation": true,
+        "baseline_p50_ms": 7.51423978805542,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 6,
+          "tile_id": 24,
+          "stages_id": 15,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 1,
+          "custom": 0,
+          "rank": 4,
+          "waves": 56.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1473,7 +1949,7 @@
         "k": 4096,
         "shape": "1 × 128256 × 4096",
         "ai": 0.9997481259253449,
-        "tflops": 0.16057056074224835,
+        "tflops": 0.17868144563821503,
         "ops": 1050673152,
         "bytes": {
           "a": 8192,
@@ -1485,10 +1961,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 1050937856,
-        "max_throughput": 0.1797974757820106,
-        "p50_ms": 5.849055767059326,
+        "max_throughput": 0.1788465041270988,
+        "p50_ms": 5.879807949066162,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "b83b050cbd066f5a0fa8c031/BF16/bf16",
         "name": "lm_head",
         "phase": "Prefill",
@@ -1498,10 +1974,31 @@
         "scale": null,
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 128256 leading strides",
-        "backend": "triton",
+        "backend": "cutlass_profiler",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": true
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 5.996799945831299,
+        "compared_plans": 7,
+        "config": {
+          "kernel": "cutlass_tensorop_bf16_s16816gemm_bf16_64x128_32x6_tn_align8",
+          "index": 4,
+          "tile": [
+            64,
+            128,
+            32
+          ],
+          "stages": 6,
+          "align_a": 8,
+          "align_b": 8,
+          "swizzle": "template_bound",
+          "transposed_problem": true,
+          "split": 1,
+          "scheduler": "plain",
+          "path": "single_kernel",
+          "initialize_workspace_per_call": false
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1509,7 +2006,7 @@
         "k": 4096,
         "shape": "1 × 1024 × 4096",
         "ai": 0.9987807851743478,
-        "tflops": 0.11465927433180269,
+        "tflops": 0.11019592215200272,
         "ops": 8388608,
         "bytes": {
           "a": 8192,
@@ -1521,10 +2018,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 8398848,
-        "max_throughput": 0.11568578866320524,
-        "p50_ms": 0.07305599749088287,
+        "max_throughput": 0.1119795008415743,
+        "p50_ms": 0.07587199658155441,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "46a8fc85c96f92e680ca4c73/BF16/bf16",
         "name": "k_proj",
         "phase": "Decode",
@@ -1534,10 +2031,26 @@
         "scale": null,
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 1024 leading strides",
-        "backend": "triton",
+        "backend": "cublaslt",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.07878399640321732,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 21,
+          "tile_id": 15,
+          "stages_id": 18,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 0,
+          "custom": 0,
+          "rank": 2,
+          "waves": 1.0,
+          "source": "heuristic",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1545,7 +2058,7 @@
         "k": 4096,
         "shape": "1 × 1024 × 4096",
         "ai": 0.9987807851743478,
-        "tflops": 0.11490247546748579,
+        "tflops": 0.11539809525421493,
         "ops": 8388608,
         "bytes": {
           "a": 8192,
@@ -1557,10 +2070,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 8398848,
-        "max_throughput": 0.11650844945987676,
-        "p50_ms": 0.07302399724721909,
+        "max_throughput": 0.11755336408883021,
+        "p50_ms": 0.07235199958086014,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "168e4bfbced58f3fbbce9ec5/BF16/bf16",
         "name": "v_proj",
         "phase": "Decode",
@@ -1573,7 +2086,24 @@
         "backend": "triton",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.07241600006818771,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            16,
+            64,
+            64
+          ],
+          "stages": 3,
+          "warps": 4,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1581,7 +2111,7 @@
         "k": 4096,
         "shape": "1 × 4096 × 4096",
         "ai": 0.9995119570522206,
-        "tflops": 0.15732330571901124,
+        "tflops": 0.1595121344165605,
         "ops": 33554432,
         "bytes": {
           "a": 8192,
@@ -1593,10 +2123,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 33570816,
-        "max_throughput": 0.15832342062462934,
-        "p50_ms": 0.21299199759960175,
+        "max_throughput": 0.16052908972878566,
+        "p50_ms": 0.21036800742149353,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "22b05d6a5d4691ea26a1ff8b/BF16/bf16",
         "name": "o_proj",
         "phase": "Decode",
@@ -1609,7 +2139,24 @@
         "backend": "triton",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.21036800742149353,
+        "compared_plans": 7,
+        "config": {
+          "tile": [
+            16,
+            128,
+            64
+          ],
+          "stages": 2,
+          "warps": 4,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1617,7 +2164,7 @@
         "k": 4096,
         "shape": "1 × 14336 × 4096",
         "ai": 0.999686203409923,
-        "tflops": 0.17394761241475046,
+        "tflops": 0.1733372712401094,
         "ops": 117440512,
         "bytes": {
           "a": 8192,
@@ -1629,10 +2176,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 117477376,
-        "max_throughput": 0.17433926463740243,
-        "p50_ms": 0.6751999855041504,
+        "max_throughput": 0.17399213234632113,
+        "p50_ms": 0.6774719953536987,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "be26c9b4e0b6b58ca8752a5c/BF16/bf16",
         "name": "gate_proj",
         "phase": "Decode",
@@ -1645,7 +2192,23 @@
         "backend": "triton",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            16,
+            128,
+            32
+          ],
+          "stages": 3,
+          "warps": 8,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1653,7 +2216,7 @@
         "k": 4096,
         "shape": "1 × 14336 × 4096",
         "ai": 0.999686203409923,
-        "tflops": 0.17448618464886323,
+        "tflops": 0.17365232535266753,
         "ops": 117440512,
         "bytes": {
           "a": 8192,
@@ -1665,10 +2228,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 117477376,
-        "max_throughput": 0.17480428359356026,
-        "p50_ms": 0.6727039813995361,
+        "max_throughput": 0.17441383482480602,
+        "p50_ms": 0.6760320067405701,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "5931dd7fa82f73f98c86b457/BF16/bf16",
         "name": "up_proj",
         "phase": "Decode",
@@ -1680,8 +2243,25 @@
         "layout": "A 4096 / W 4096 / D 14336 leading strides",
         "backend": "triton",
         "cache": "cold_sweep_64MiB",
-        "reported_status": "ranking_unstable",
-        "absolute_latency_variation": false
+        "reported_status": "tied",
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.7484800219535828,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            16,
+            128,
+            32
+          ],
+          "stages": 3,
+          "warps": 8,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1689,7 +2269,7 @@
         "k": 14336,
         "shape": "1 × 4096 × 14336",
         "ai": 0.999686203409923,
-        "tflops": 0.17275517887335615,
+        "tflops": 0.1734234070904156,
         "ops": 117440512,
         "bytes": {
           "a": 28672,
@@ -1701,10 +2281,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 117477376,
-        "max_throughput": 0.17301602540181765,
-        "p50_ms": 0.6798400282859802,
+        "max_throughput": 0.17386848911172278,
+        "p50_ms": 0.6768640279769897,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "8ebbf0e051deade51dede8e8/BF16/bf16",
         "name": "down_proj",
         "phase": "Decode",
@@ -1717,7 +2297,24 @@
         "backend": "triton",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.6778879761695862,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            32,
+            128,
+            64
+          ],
+          "stages": 3,
+          "warps": 8,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -1725,7 +2322,7 @@
         "k": 4096,
         "shape": "1 × 128256 × 4096",
         "ai": 0.9997481259253449,
-        "tflops": 0.17445889696545144,
+        "tflops": 0.17608066538596062,
         "ops": 1050673152,
         "bytes": {
           "a": 8192,
@@ -1737,10 +2334,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 1050937856,
-        "max_throughput": 0.18065816213893657,
-        "p50_ms": 5.821887969970703,
+        "max_throughput": 0.1798289806579294,
+        "p50_ms": 5.845952033996582,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "ccf176522b8897a3f9188af2/BF16/bf16",
         "name": "lm_head",
         "phase": "Decode",
@@ -1752,8 +2349,25 @@
         "layout": "A 4096 / W 4096 / D 128256 leading strides",
         "backend": "triton",
         "cache": "cold_sweep_64MiB",
-        "reported_status": "ranking_unstable",
-        "absolute_latency_variation": false
+        "reported_status": "tied",
+        "absolute_latency_variation": true,
+        "baseline_p50_ms": 5.967936038970947,
+        "compared_plans": 7,
+        "config": {
+          "tile": [
+            16,
+            32,
+            32
+          ],
+          "stages": 4,
+          "warps": 4,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "bf16",
+          "path": "single_kernel"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -2339,7 +2953,7 @@
         "k": 4096,
         "shape": "2048 × 1024 × 4096",
         "ai": 1023.2505489143693,
-        "tflops": 48.40802590629144,
+        "tflops": 53.47219064454989,
         "ops": 17179869184,
         "bytes": {
           "a": 8388608,
@@ -2351,12 +2965,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 16789504,
-        "max_throughput": 54.21295832497577,
-        "p50_ms": 0.36134400963783264,
+        "max_throughput": 54.32266868298595,
+        "p50_ms": 0.3208320140838623,
         "samples": 21,
-        "attainment": 0.5695061871328405,
+        "attainment": 0.629084595818234,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "2d4ac72f23aca1dc91e5a6a1/INT8/row_col",
         "name": "k_proj",
         "phase": "Prefill",
@@ -2369,7 +2983,23 @@
         "backend": "cutlass",
         "cache": "warm_common_anchor",
         "reported_status": "stable_winner",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.3702720105648041,
+        "compared_plans": 7,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -2377,7 +3007,7 @@
         "k": 4096,
         "shape": "2048 × 1024 × 4096",
         "ai": 1023.2505489143693,
-        "tflops": 47.54114914269852,
+        "tflops": 53.923763271367825,
         "ops": 17179869184,
         "bytes": {
           "a": 8388608,
@@ -2389,12 +3019,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 16789504,
-        "max_throughput": 48.17145763413518,
-        "p50_ms": 0.3615359961986542,
+        "max_throughput": 54.52680397669097,
+        "p50_ms": 0.3179520070552826,
         "samples": 21,
-        "attainment": 0.5593076369729237,
+        "attainment": 0.6343972149572685,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "f58e7699fb9317bba58958dc/INT8/row_col",
         "name": "v_proj",
         "phase": "Prefill",
@@ -2407,7 +3037,23 @@
         "backend": "cutlass",
         "cache": "warm_common_anchor",
         "reported_status": "stable_winner",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.3668479919433594,
+        "compared_plans": 7,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -2415,7 +3061,7 @@
         "k": 4096,
         "shape": "2048 × 14336 × 4096",
         "ai": 1910.4716293597085,
-        "tflops": 47.0563211615742,
+        "tflops": 57.38051993336455,
         "ops": 240518168576,
         "bytes": {
           "a": 8388608,
@@ -2427,12 +3073,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 125894656,
-        "max_throughput": 55.358114853485255,
-        "p50_ms": 4.395616054534912,
+        "max_throughput": 64.48070167775914,
+        "p50_ms": 3.77510404586792,
         "samples": 21,
-        "attainment": 0.5536037783714612,
+        "attainment": 0.6750649403925242,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "f7eba91c23c48e1787bbe3af/INT8/row_col",
         "name": "up_proj",
         "phase": "Prefill",
@@ -2445,7 +3091,22 @@
         "backend": "cutlass",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": true,
+        "compared_plans": 2,
+        "config": {
+          "index": 8,
+          "tile": [
+            128,
+            128,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 8,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -2453,7 +3114,7 @@
         "k": 4096,
         "shape": "1 × 128256 × 4096",
         "ai": 1.9970590344670975,
-        "tflops": 0.31967949138498647,
+        "tflops": 0.33730072969991903,
         "ops": 1050673152,
         "bytes": {
           "a": 4096,
@@ -2465,12 +3126,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 526110212,
-        "max_throughput": 0.35802650271707775,
-        "p50_ms": 2.97708797454834,
+        "max_throughput": 0.35861698648161855,
+        "p50_ms": 2.9727039337158203,
         "samples": 21,
-        "attainment": 0.7816168623902395,
+        "attainment": 0.8247008179592302,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "2ad73c87d82c717c95c0f1a1/INT8/row_col",
         "name": "lm_head",
         "phase": "Prefill",
@@ -2480,10 +3141,26 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 128256 leading strides",
-        "backend": "triton",
+        "backend": "cutlass",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": true
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 2.9852800369262695,
+        "compared_plans": 7,
+        "config": {
+          "index": 12,
+          "tile": [
+            64,
+            128,
+            64
+          ],
+          "stages": 4,
+          "swizzle": 2,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -2491,7 +3168,7 @@
         "k": 4096,
         "shape": "1 × 1024 × 4096",
         "ai": 1.99124750162602,
-        "tflops": 0.15963456051428274,
+        "tflops": 0.1701210783542551,
         "ops": 8388608,
         "bytes": {
           "a": 4096,
@@ -2503,12 +3180,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 4212740,
-        "max_throughput": 0.1647668125518142,
-        "p50_ms": 0.05212799832224846,
+        "max_throughput": 0.17212344562496593,
+        "p50_ms": 0.049247998744249344,
         "samples": 21,
-        "attainment": 0.39144587846294715,
+        "attainment": 0.41716026120475996,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "bd0885049ea5e9611f765e1b/INT8/row_col",
         "name": "k_proj",
         "phase": "Decode",
@@ -2521,7 +3198,23 @@
         "backend": "cublaslt",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.049855999648571014,
+        "compared_plans": 6,
+        "config": {
+          "algorithm": 21,
+          "tile_id": 15,
+          "stages_id": 23,
+          "split": 1,
+          "reduction_scheme": 0,
+          "swizzle": 0,
+          "custom": 0,
+          "rank": 33,
+          "waves": 0.5,
+          "source": "capability_expansion",
+          "path": "multi_kernel_epilogue"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -2529,7 +3222,7 @@
         "k": 4096,
         "shape": "1 × 1024 × 4096",
         "ai": 1.99124750162602,
-        "tflops": 0.1632872795113309,
+        "tflops": 0.16843815987622793,
         "ops": 8388608,
         "bytes": {
           "a": 4096,
@@ -2541,12 +3234,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 4212740,
-        "max_throughput": 0.16782586218402953,
-        "p50_ms": 0.05135999992489815,
+        "max_throughput": 0.17088917426213998,
+        "p50_ms": 0.04966399818658829,
         "samples": 21,
-        "attainment": 0.40040284737977444,
+        "attainment": 0.4130335138394616,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "ea271624973d0026c5018dba/INT8/row_col",
         "name": "v_proj",
         "phase": "Decode",
@@ -2556,10 +3249,27 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 1024 leading strides",
-        "backend": "cublaslt",
+        "backend": "triton",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.05100800096988678,
+        "compared_plans": 6,
+        "config": {
+          "tile": [
+            16,
+            128,
+            128
+          ],
+          "stages": 3,
+          "warps": 4,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "s8",
+          "path": "multi_kernel_epilogue"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -2567,7 +3277,7 @@
         "k": 4096,
         "shape": "1 × 4096 × 4096",
         "ai": 1.996587387328206,
-        "tflops": 0.2705730625209562,
+        "tflops": 0.2754143471047536,
         "ops": 33554432,
         "bytes": {
           "a": 4096,
@@ -2579,12 +3289,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 16805892,
-        "max_throughput": 0.27623182052526596,
-        "p50_ms": 0.12412799894809723,
+        "max_throughput": 0.27947122046080586,
+        "p50_ms": 0.12134400010108948,
         "samples": 21,
-        "attainment": 0.6617078422039685,
+        "attainment": 0.6735475868762298,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "ecc5ab7adea028b67c7515de/INT8/row_col",
         "name": "o_proj",
         "phase": "Decode",
@@ -2597,15 +3307,30 @@
         "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "compared_plans": 6,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
         "n": 14336,
         "k": 4096,
         "shape": "1 × 14336 × 4096",
-        "ai": 1.9930486621481591,
-        "tflops": 0.32953057698405097,
+        "ai": 1.9969353705159356,
+        "tflops": 0.33153553565859734,
         "ops": 117440512,
         "bytes": {
           "a": 4096,
@@ -2613,16 +3338,16 @@
           "output": 28672,
           "scales": 57348,
           "logical_padding": 0,
-          "intermediate_read_write": 114688,
+          "intermediate_read_write": 0,
           "split_k_reduction": 0
         },
-        "total_bytes": 58925060,
-        "max_throughput": 0.3305427492805534,
-        "p50_ms": 0.3563520014286041,
+        "total_bytes": 58810372,
+        "max_throughput": 0.34212882029982594,
+        "p50_ms": 0.3542720079421997,
         "samples": 21,
-        "attainment": 0.8073240011589461,
+        "attainment": 0.8106551076261166,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "2f54d07c95cf20a574e13510/INT8/row_col",
         "name": "gate_proj",
         "phase": "Decode",
@@ -2632,18 +3357,34 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 14336 leading strides",
-        "backend": "cublaslt",
+        "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.35865598917007446,
+        "compared_plans": 6,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
         "n": 14336,
         "k": 4096,
         "shape": "1 × 14336 × 4096",
-        "ai": 1.9930486621481591,
-        "tflops": 0.32956117740434865,
+        "ai": 1.9969353705159356,
+        "tflops": 0.33106369552263654,
         "ops": 117440512,
         "bytes": {
           "a": 4096,
@@ -2651,16 +3392,16 @@
           "output": 28672,
           "scales": 57348,
           "logical_padding": 0,
-          "intermediate_read_write": 114688,
+          "intermediate_read_write": 0,
           "split_k_reduction": 0
         },
-        "total_bytes": 58925060,
-        "max_throughput": 0.3311093573007898,
-        "p50_ms": 0.35596799850463867,
+        "total_bytes": 58810372,
+        "max_throughput": 0.33309276904232127,
+        "p50_ms": 0.3550400137901306,
         "samples": 21,
-        "attainment": 0.8073989697824285,
+        "attainment": 0.8095013863049925,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "70b777fc7b752fd6f4dff431/INT8/row_col",
         "name": "up_proj",
         "phase": "Decode",
@@ -2670,18 +3411,34 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 14336 leading strides",
-        "backend": "cublaslt",
+        "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.35705599188804626,
+        "compared_plans": 6,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
         "n": 4096,
         "k": 14336,
         "shape": "1 × 4096 × 14336",
-        "ai": 1.9897982620380745,
-        "tflops": 0.3234411990611851,
+        "ai": 1.9975614344415238,
+        "tflops": 0.32710191639274205,
         "ops": 117440512,
         "bytes": {
           "a": 14336,
@@ -2690,15 +3447,15 @@
           "scales": 16388,
           "logical_padding": 0,
           "intermediate_read_write": 32768,
-          "split_k_reduction": 229376
+          "split_k_reduction": 0
         },
-        "total_bytes": 59021316,
-        "max_throughput": 0.32564473008991635,
-        "p50_ms": 0.36191999912261963,
+        "total_bytes": 58791940,
+        "max_throughput": 0.3284424595708718,
+        "p50_ms": 0.3590719997882843,
         "samples": 21,
-        "attainment": 0.7936999242191132,
+        "attainment": 0.7995635571443503,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "f5ef67402827cd0073ed6e5d/INT8/row_col",
         "name": "down_proj",
         "phase": "Decode",
@@ -2708,10 +3465,27 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 14336 / W 14336 / D 4096 leading strides",
-        "backend": "cutlass_profiler",
+        "backend": "triton",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.36185601353645325,
+        "compared_plans": 7,
+        "config": {
+          "tile": [
+            16,
+            64,
+            128
+          ],
+          "stages": 3,
+          "warps": 4,
+          "group": 1,
+          "scheduler": "plain_grouped",
+          "persistent_sms": 0,
+          "binding": "s8",
+          "path": "multi_kernel_epilogue"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -2719,7 +3493,7 @@
         "k": 4096,
         "shape": "1 × 128256 × 4096",
         "ai": 1.9970590344670975,
-        "tflops": 0.3562981259470726,
+        "tflops": 0.32621447154814687,
         "ops": 1050673152,
         "bytes": {
           "a": 4096,
@@ -2731,12 +3505,12 @@
           "split_k_reduction": 0
         },
         "total_bytes": 526110212,
-        "max_throughput": 0.35677380794279634,
-        "p50_ms": 2.948863983154297,
+        "max_throughput": 0.3572784900959472,
+        "p50_ms": 2.945728063583374,
         "samples": 21,
-        "attainment": 0.8711494818505343,
+        "attainment": 0.7975948992320231,
         "above_roof": false,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "458c450e12fe19729767d476/INT8/row_col",
         "name": "lm_head",
         "phase": "Decode",
@@ -2746,10 +3520,26 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 128256 leading strides",
-        "backend": "triton",
+        "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 2.9593279361724854,
+        "compared_plans": 7,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            64
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -5256,7 +6046,7 @@
         "k": 4096,
         "shape": "2048 × 1024 × 4096",
         "ai": 1636.4822473663676,
-        "tflops": 67.57625657504654,
+        "tflops": 89.9313310159598,
         "ops": 17179869184,
         "bytes": {
           "a": 4194304.0,
@@ -5268,10 +6058,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 10498048.0,
-        "max_throughput": 85.40740063708384,
-        "p50_ms": 0.24569599330425262,
+        "max_throughput": 111.8015278778923,
+        "p50_ms": 0.19327999651432037,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "09dffcb5a5482a5a676c33ec/INT4/row_col",
         "name": "k_proj",
         "phase": "Prefill",
@@ -5283,8 +6073,24 @@
         "layout": "A 4096 / W 4096 / D 1024 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
-        "absolute_latency_variation": false
+        "reported_status": "tied",
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.22732800245285034,
+        "compared_plans": 3,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -5292,7 +6098,7 @@
         "k": 4096,
         "shape": "2048 × 1024 × 4096",
         "ai": 1636.4822473663676,
-        "tflops": 77.8888342016062,
+        "tflops": 89.78882761629639,
         "ops": 17179869184,
         "bytes": {
           "a": 4194304.0,
@@ -5304,10 +6110,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 10498048.0,
-        "max_throughput": 78.91678986579515,
-        "p50_ms": 0.22073599696159363,
+        "max_throughput": 92.05605218782526,
+        "p50_ms": 0.19036799669265747,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "2d86963238bd9c983ba18559/INT4/row_col",
         "name": "v_proj",
         "phase": "Prefill",
@@ -5319,8 +6125,23 @@
         "layout": "A 4096 / W 4096 / D 1024 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
-        "absolute_latency_variation": true
+        "reported_status": "tied",
+        "absolute_latency_variation": false,
+        "compared_plans": 2,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -5328,7 +6149,7 @@
         "k": 4096,
         "shape": "2048 × 14336 × 4096",
         "ai": 2604.69552874379,
-        "tflops": 97.26586378129299,
+        "tflops": 123.60271505226376,
         "ops": 240518168576,
         "bytes": {
           "a": 4194304.0,
@@ -5340,10 +6161,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 92340224.0,
-        "max_throughput": 101.92000163780124,
-        "p50_ms": 2.4131200313568115,
+        "max_throughput": 125.69724641284336,
+        "p50_ms": 1.953376054763794,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "9928c4264aab7e1d12ec066d/INT4/row_col",
         "name": "up_proj",
         "phase": "Prefill",
@@ -5355,8 +6176,24 @@
         "layout": "A 4096 / W 4096 / D 14336 leading strides",
         "backend": "cutlass",
         "cache": "warm_common_anchor",
-        "reported_status": "stable_winner",
-        "absolute_latency_variation": false
+        "reported_status": "tied",
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 2.3881280422210693,
+        "compared_plans": 3,
+        "config": {
+          "index": 10,
+          "tile": [
+            128,
+            128,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 4,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -5364,7 +6201,7 @@
         "k": 4096,
         "shape": "1 × 128256 × 4096",
         "ai": 3.9882844159856803,
-        "tflops": 0.6958383704183146,
+        "tflops": 0.6973223435289516,
         "ops": 1050673152,
         "bytes": {
           "a": 2048.0,
@@ -5376,10 +6213,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 263439876.0,
-        "max_throughput": 0.7132918525024552,
-        "p50_ms": 1.512768030166626,
+        "max_throughput": 0.6996427525608773,
+        "p50_ms": 1.5063999891281128,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "c4a29e1a387ee0f98e444618/INT4/row_col",
         "name": "lm_head",
         "phase": "Prefill",
@@ -5392,15 +6229,31 @@
         "backend": "cutlass",
         "cache": "warm_common_anchor",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 1.5105279684066772,
+        "compared_plans": 3,
+        "config": {
+          "index": 11,
+          "tile": [
+            128,
+            64,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 2,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
         "n": 1024,
         "k": 4096,
         "shape": "1 × 1024 × 4096",
-        "ai": 3.968984736508417,
-        "tflops": 0.2270965161018359,
+        "ai": 3.98442822754243,
+        "tflops": 0.2449691796110091,
         "ops": 8388608,
         "bytes": {
           "a": 2048.0,
@@ -5408,14 +6261,14 @@
           "output": 2048,
           "scales": 4100,
           "logical_padding": 0,
-          "intermediate_read_write": 8192,
+          "intermediate_read_write": 0,
           "split_k_reduction": 0
         },
-        "total_bytes": 2113540.0,
-        "max_throughput": 0.23137157732641048,
-        "p50_ms": 0.03702399879693985,
+        "total_bytes": 2105348.0,
+        "max_throughput": 0.25279074740493157,
+        "p50_ms": 0.0342399999499321,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "515493055503ba7e0cce6b00/INT4/row_col",
         "name": "k_proj",
         "phase": "Decode",
@@ -5425,18 +6278,34 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 1024 leading strides",
-        "backend": "cutlass_profiler",
+        "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.03519999980926514,
+        "compared_plans": 3,
+        "config": {
+          "index": 14,
+          "tile": [
+            64,
+            64,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
         "n": 1024,
         "k": 4096,
         "shape": "1 × 1024 × 4096",
-        "ai": 3.968984736508417,
-        "tflops": 0.23083408336382405,
+        "ai": 3.98442822754243,
+        "tflops": 0.24466938322651807,
         "ops": 8388608,
         "bytes": {
           "a": 2048.0,
@@ -5444,14 +6313,14 @@
           "output": 2048,
           "scales": 4100,
           "logical_padding": 0,
-          "intermediate_read_write": 8192,
+          "intermediate_read_write": 0,
           "split_k_reduction": 0
         },
-        "total_bytes": 2113540.0,
-        "max_throughput": 0.2459137034472749,
-        "p50_ms": 0.03654399886727333,
+        "total_bytes": 2105348.0,
+        "max_throughput": 0.2508554925732874,
+        "p50_ms": 0.034272000193595886,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "ae4b94528b49420f496b8873/INT4/row_col",
         "name": "v_proj",
         "phase": "Decode",
@@ -5461,10 +6330,26 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 4096 / W 4096 / D 1024 leading strides",
-        "backend": "cutlass_profiler",
+        "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.03580800071358681,
+        "compared_plans": 3,
+        "config": {
+          "index": 14,
+          "tile": [
+            64,
+            64,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -5472,7 +6357,7 @@
         "k": 4096,
         "shape": "1 × 4096 × 4096",
         "ai": 3.9873429574642945,
-        "tflops": 0.4391493978952135,
+        "tflops": 0.4539166942038613,
         "ops": 33554432,
         "bytes": {
           "a": 2048.0,
@@ -5484,10 +6369,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 8415236.0,
-        "max_throughput": 0.4508065316873391,
-        "p50_ms": 0.07638400048017502,
+        "max_throughput": 0.45869467431672156,
+        "p50_ms": 0.07401599735021591,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "b60cb3ed56f68846210a72c5/INT4/row_col",
         "name": "o_proj",
         "phase": "Decode",
@@ -5500,7 +6385,23 @@
         "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.07513599842786789,
+        "compared_plans": 3,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -5508,7 +6409,7 @@
         "k": 4096,
         "shape": "1 × 14336 × 4096",
         "ai": 3.988037569432097,
-        "tflops": 0.6073529861280034,
+        "tflops": 0.6142943103771533,
         "ops": 117440512,
         "bytes": {
           "a": 2048.0,
@@ -5520,10 +6421,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 29448196.0,
-        "max_throughput": 0.6127927661864424,
-        "p50_ms": 0.19340799748897552,
+        "max_throughput": 0.6180559063227492,
+        "p50_ms": 0.1907840073108673,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "256790d09a1851688d9f924b/INT4/row_col",
         "name": "gate_proj",
         "phase": "Decode",
@@ -5536,7 +6437,23 @@
         "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.19392000138759613,
+        "compared_plans": 3,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -5544,7 +6461,7 @@
         "k": 4096,
         "shape": "1 × 14336 × 4096",
         "ai": 3.988037569432097,
-        "tflops": 0.6039645176980274,
+        "tflops": 0.6145839842597605,
         "ops": 117440512,
         "bytes": {
           "a": 2048.0,
@@ -5556,10 +6473,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 29448196.0,
-        "max_throughput": 0.6129974755277671,
-        "p50_ms": 0.19443200528621674,
+        "max_throughput": 0.6176398439837509,
+        "p50_ms": 0.19100800156593323,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "8e790b8b32d6e9d4fea4c289/INT4/row_col",
         "name": "up_proj",
         "phase": "Decode",
@@ -5572,15 +6489,31 @@
         "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 0.19299200177192688,
+        "compared_plans": 3,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
         "n": 4096,
         "k": 14336,
         "shape": "1 × 4096 × 14336",
-        "ai": 3.991229664494836,
-        "tflops": 0.6064527657245139,
+        "ai": 3.9956793503075474,
+        "tflops": 0.6048035348107093,
         "ops": 117440512,
         "bytes": {
           "a": 7168.0,
@@ -5588,14 +6521,14 @@
           "output": 8192,
           "scales": 16388,
           "logical_padding": 0,
-          "intermediate_read_write": 32768,
+          "intermediate_read_write": 0,
           "split_k_reduction": 0
         },
-        "total_bytes": 29424644.0,
-        "max_throughput": 0.6097384984135772,
-        "p50_ms": 0.19350400567054749,
+        "total_bytes": 29391876.0,
+        "max_throughput": 0.6083235466685434,
+        "p50_ms": 0.19411200284957886,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "673732106157eba168b080f5/INT4/row_col",
         "name": "down_proj",
         "phase": "Decode",
@@ -5605,10 +6538,25 @@
         "scale": "row_col",
         "output_dtype": "BF16",
         "layout": "A 14336 / W 14336 / D 4096 leading strides",
-        "backend": "cutlass_profiler",
+        "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
-        "reported_status": "ranking_unstable",
-        "absolute_latency_variation": false
+        "reported_status": "tied",
+        "absolute_latency_variation": false,
+        "compared_plans": 2,
+        "config": {
+          "index": 12,
+          "tile": [
+            64,
+            128,
+            128
+          ],
+          "stages": 4,
+          "swizzle": 2,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 1,
@@ -5616,7 +6564,7 @@
         "k": 4096,
         "shape": "1 × 128256 × 4096",
         "ai": 3.9882844159856803,
-        "tflops": 0.7064165723794545,
+        "tflops": 0.7078478023016628,
         "ops": 1050673152,
         "bytes": {
           "a": 2048.0,
@@ -5628,10 +6576,10 @@
           "split_k_reduction": 0
         },
         "total_bytes": 263439876.0,
-        "max_throughput": 0.7083521029704929,
-        "p50_ms": 1.4878079891204834,
+        "max_throughput": 0.7089486045586859,
+        "p50_ms": 1.4841920137405396,
         "samples": 21,
-        "source_id": "20261212T060145Z_agx_orin_l1",
+        "source_id": "20261212T144255Z_agx_27",
         "id": "30eb38f3101c14563eb36aae/INT4/row_col",
         "name": "lm_head",
         "phase": "Decode",
@@ -5644,7 +6592,23 @@
         "backend": "cutlass",
         "cache": "cold_sweep_64MiB",
         "reported_status": "tied",
-        "absolute_latency_variation": false
+        "absolute_latency_variation": false,
+        "baseline_p50_ms": 1.4849920272827148,
+        "compared_plans": 2,
+        "config": {
+          "index": 16,
+          "tile": [
+            32,
+            64,
+            128
+          ],
+          "stages": 3,
+          "swizzle": 1,
+          "scheduler": "plain",
+          "split": 1,
+          "path": "evt_bf16"
+        },
+        "replay_samples": 7
       },
       {
         "m": 2048,
@@ -7437,6 +8401,7 @@
         ]
       }
     ]
-  }
+  },
+  "comparison_id": "20261212T144255Z_agx_27"
 }
 ]}
