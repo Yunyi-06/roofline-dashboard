@@ -58,6 +58,10 @@
             <span class="measured-key" data-en="Measured ceiling">实测上限</span>
             <span class="official-key" data-en="Theoretical ceiling">理论上限</span>
           </div>
+          <label class="hardware-picker" id="measurement-picker" hidden>
+            <span data-en="Measurement">测量口径</span>
+            <select id="measurement-select"></select>
+          </label>
         </div>
         <div class="plot-layout">
           <div class="plot-wrap">
@@ -79,6 +83,7 @@
                     <div><dt data-en="Theoretical ceiling">理论上限</dt> <dd class="ceiling-value"></dd></div>
                     <div><dt data-en="Attainment">达成率</dt> <dd class="attainment-value"></dd></div>
                   </dl>
+                  <p id="reading-metadata" hidden></p>
                 </div>
               </div>
               <button type="button" id="reset-zoom" aria-disabled="true" aria-controls="roofline-plot" data-en="Reset zoom">恢复全图</button>
